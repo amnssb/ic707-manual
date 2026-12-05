@@ -2,7 +2,8 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#23282d">
 <title>IC-707 短波收发信机 · 中文使用说明书</title>
 <style>
 :root{
@@ -79,14 +80,50 @@ hr{border:0;border-top:1px solid var(--line);margin:32px 0}
   display:flex;align-items:center;justify-content:center;font-size:18px;box-shadow:0 6px 18px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:.25s}
 .totop.on{opacity:1;pointer-events:auto}
 .nohit{display:none}
-@media(max-width:980px){
-  aside{display:none}
-  main{padding:0 22px 70px}
-  .hero h1{font-size:32px}
-  table{font-size:13px}
+.mbar{display:none}
+.scrim{display:none}
+.x{display:none}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tw table{margin:0}
+@media screen and (max-width:1024px){
+  .mbar{display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:70;
+    height:56px;padding:0 14px;padding-top:env(safe-area-inset-top);
+    background:rgba(250,248,243,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  .mbar button{width:40px;height:40px;border:1px solid var(--line);background:#fff;border-radius:9px;
+    display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;padding:0}
+  .mbar button span{display:block;width:18px;height:2px;background:#23282d;border-radius:2px}
+  .mt{font-weight:700;font-size:15px;color:#23282d;letter-spacing:.01em}
+  .layout{display:block}
+  aside{position:fixed;left:0;top:0;bottom:0;height:100dvh;width:min(86vw,320px);max-width:320px;
+    z-index:80;transform:translateX(-102%);transition:transform .24s ease;
+    padding-top:calc(16px + env(safe-area-inset-top));box-shadow:0 12px 40px rgba(0,0,0,.35);overscroll-behavior:contain}
+  aside.open{transform:none}
+  .x{display:flex;position:absolute;right:10px;top:calc(10px + env(safe-area-inset-top));
+    width:34px;height:34px;border:0;border-radius:9px;background:#2c3238;color:#cfd6dd;
+    font-size:20px;line-height:1;align-items:center;justify-content:center;cursor:pointer}
+  .scrim{display:block;position:fixed;inset:0;background:rgba(12,15,18,.5);opacity:0;
+    pointer-events:none;transition:opacity .24s;z-index:75}
+  .scrim.open{opacity:1;pointer-events:auto}
+  body.lock{overflow:hidden}
+  main{padding:0 16px 64px;box-shadow:none}
+  body{font-size:15.5px;line-height:1.8}
+  .hero{padding:34px 0 24px;margin-bottom:26px}
+  .hero h1{font-size:clamp(26px,7.4vw,34px)}
+  .hero h1 small{font-size:15px}
+  .hero .kicker{font-size:10.5px;letter-spacing:.2em}
+  h2{font-size:22px;margin-top:40px;padding-top:14px}
+  h3{font-size:17px;margin-top:26px}
+  table{font-size:13px;min-width:520px;margin:0}
+  th{white-space:normal}
+  .tw{margin:16px 0;border:1px solid var(--line);border-radius:6px}
+  .tw table{border:0}
+  blockquote{padding:10px 14px;font-size:14px}
+  figure img{padding:4px}
+  .footer{font-size:12px}
+  .totop{right:14px;bottom:calc(14px + env(safe-area-inset-bottom))}
 }
 @media print{
-  aside,.totop{display:none}
+  aside,.totop,.mbar,.scrim{display:none}
   body{background:#fff;font-size:11.5pt}
   main{box-shadow:none;padding:0}
   h2{break-before:auto;break-after:avoid;margin-top:30px}
@@ -102,8 +139,13 @@ hr{border:0;border-top:1px solid var(--line);margin:32px 0}
 </style>
 <style>a.chip.dl{background:#a5281f;border-color:#a5281f;color:#fff;font-weight:600}a.chip.dl:hover{text-decoration:none;background:#8c211a}</style></head>
 <body id="top">
+<header class="mbar">
+  <button id="menu" aria-label="打开目录" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
+  <div class="mt">IC-707 中文手册</div>
+</header>
 <div class="layout">
-<aside>
+<aside id="nav">
+  <button class="x" id="navclose" aria-label="关闭目录">×</button>
   <div class="brand">Icom<b>IC-707 中文手册</b></div>
   <input id="q" placeholder="搜索章节（按 / 聚焦）" autocomplete="off">
   <div class="grp empty" data-id="sd3aa821c"><a class="n2" href="#sd3aa821c"><span>关于本手册</span><i class="chev"></i></a><div class="subs"></div></div>
@@ -127,6 +169,7 @@ hr{border:0;border-top:1px solid var(--line);margin:32px 0}
 <div class="grp" data-id="sa7ac6e2e"><a class="n2" href="#sa7ac6e2e"><span>12 选购件</span><i class="chev"></i></a><div class="subs"><a class="n3" href="#s2066f916">选购件（原书第 42 页）</a><a class="n3" href="#s5dc3457e">选购件（续）（原书第 43 页）</a><a class="n3" href="#sc88b522c">选购件（续）（原书第 44 页）</a></div></div>
 <div class="grp" data-id="s2e307a62"><a class="n2" href="#s2e307a62"><span>附录</span><i class="chev"></i></a><div class="subs"><a class="n3" href="#sd2385d9e">A　术语与缩写对照</a><a class="n3" href="#sf0d2a53f">B　常用操作速查</a><a class="n3" href="#sc7cf19b7">C　译本说明</a></div></div>
 </aside>
+<div class="scrim" id="scrim"></div>
 <main>
   <header class="hero">
     <div class="kicker">HF TRANSCEIVER · INSTRUCTION MANUAL</div>
@@ -165,7 +208,7 @@ hr{border:0;border-top:1px solid var(--line);margin:32px 0}
 <p>感谢您购买 IC-707 短波收发信机。IC-707 采用 Icom 最新技术，是一款体积小巧、易于操作的收发信机。</p>
 <p>若您对 IC-707 有任何疑问，欢迎联系就近的 Icom 经销商或维修中心。</p>
 <h2 id="s3483fe10">标识说明</h2>
-<table>
+<div class="tw"><table>
 <thead>
 <tr>
 <th>标识</th>
@@ -186,10 +229,10 @@ hr{border:0;border-top:1px solid var(--line);margin:32px 0}
 <td>若忽视只会带来不便，不会造成人身伤害、火灾或触电危险。</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h2 id="s4d0a36c6">开箱检查</h2>
 <p>IC-707 随机附件：</p>
-<table>
+<div class="tw"><table>
 <thead>
 <tr>
 <th>编号</th>
@@ -229,9 +272,9 @@ hr{border:0;border-top:1px solid var(--line);margin:32px 0}
 <td>4</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h2 id="s767fa455">目录</h2>
-<table>
+<div class="tw"><table>
 <thead>
 <tr>
 <th>章节</th>
@@ -516,7 +559,7 @@ hr{border:0;border-top:1px solid var(--line);margin:32px 0}
 <td><strong>42–44</strong></td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <blockquote>
 <p><strong>技术资料：</strong> 话筒插座与 HM-36 电路图（第 4 页）；ACC 插座（第 6 页）；电路图与框图（另册）。</p>
 </blockquote>
@@ -718,7 +761,7 @@ RIT 功能启动时显示。</p>
 - ⑥ 接地（PTT 地）
 - ⑦ 接地（话筒地）
 - ⑧ 音频输出</p>
-<table>
+<div class="tw"><table>
 <thead>
 <tr>
 <th>针号</th>
@@ -753,7 +796,7 @@ RIT 功能启动时显示。</p>
 <td>“HIGH”电平</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <blockquote>
 <p><strong>注意：</strong> 切勿将 ② 针短路到地，否则会损坏内部电路。</p>
 </blockquote>
@@ -801,7 +844,7 @@ RIT 功能启动时显示。</p>
 通过 50 Ω 同轴电缆（PL-259 插头）连接短波天线，或 AT-160／AH-3 短波自动天线调谐器。</p>
 <h4>ACC 插座信息</h4>
 <p><strong>ACC(1) 插座（8 针，后面板视图）</strong></p>
-<table>
+<div class="tw"><table>
 <thead>
 <tr>
 <th>针号</th>
@@ -860,9 +903,9 @@ RIT 功能启动时显示。</p>
 <td>控制电压：−4～0 V；输入阻抗：大于 10 kΩ；与 ACC(2) 5 针并联</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><strong>ACC(2) 插座（7 针，后面板视图）</strong></p>
-<table>
+<div class="tw"><table>
 <thead>
 <tr>
 <th>针号</th>
@@ -915,7 +958,7 @@ RIT 功能启动时显示。</p>
 <td>同 ACC(1) 7 针</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h2 id="sdae5c43b">2 安装与连接</h2>
 <h3 id="sc4fc06f9">安装收发信机（原书第 7 页）</h3>
 <p><strong>固定台使用</strong></p>
@@ -946,7 +989,7 @@ RIT 功能启动时显示。</p>
 </blockquote>
 <p><strong>空间不足时：</strong></p>
 <p>推荐使用选购件 AH-3 短波自动天线调谐器。所需天线长度如下：</p>
-<table>
+<div class="tw"><table>
 <thead>
 <tr>
 <th>最低频率</th>
@@ -963,7 +1006,7 @@ RIT 功能启动时显示。</p>
 <td>3 m；10 ft* 以上</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>*接地条件不良时，可能无法调谐。</p>
 <p><strong>车载使用：</strong></p>
 <p>在 3.5 MHz 及以上频段，可将选购件 AH-2b 天线鞭连接至 AH-3。</p>
@@ -1010,7 +1053,7 @@ RIT 功能启动时显示。</p>
 <p><strong>连接非 Icom 直流电源</strong></p>
 <p>图中连线：IC-707 后面板的直流电源插座 → 附带的直流电源线 → 非 Icom 直流电源的黑色（Black，⊖）与红色（Red，⊕）端子；该电源的交流电源线接至交流插座。电源线正极线上装有 FGB 20 A 保险丝，更换方法见第 34 页。</p>
 <p>所需规格：</p>
-<table>
+<div class="tw"><table>
 <thead>
 <tr>
 <th>项目</th>
@@ -1027,7 +1070,7 @@ RIT 功能启动时显示。</p>
 <td>20 A 以上</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><strong>连接车载电瓶</strong></p>
 <p>图中连线：</p>
 <ol>
@@ -1130,7 +1173,7 @@ RIT 功能启动时显示。</p>
 <p>有关 <kbd>ACC(1)</kbd> 插座和 <kbd>MIC</kbd> 插座的引脚资料，请分别参阅第 6 页和第 4 页。</p>
 <p><strong>信号与引脚对应关系（按图中引线）</strong></p>
 <p>使用 <kbd>ACC(1)</kbd> 插座（后面板视图，8 芯）：</p>
-<table>
+<div class="tw"><table>
 <thead>
 <tr>
 <th>端子</th>
@@ -1170,9 +1213,9 @@ RIT 功能启动时显示。</p>
 <td>地</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>使用 <kbd>MIC</kbd> 插座（前面板视图，8 芯）：</p>
-<table>
+<div class="tw"><table>
 <thead>
 <tr>
 <th>端子</th>
@@ -1212,7 +1255,7 @@ RIT 功能启动时显示。</p>
 <td>地（PTT 地）</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>AFSK 终端设备一侧：Ⓐ 为 AFSK 输出（带屏蔽，屏蔽层接 Ⓑ），Ⓑ 为地，Ⓒ 为 AF 输入，Ⓓ 为静噪输入，Ⓔ 为 PTT，Ⓕ 为地。</p>
 <h3 id="s0bfc519c">遥控插座（CI-V）信息（原书第 12 页）</h3>
 <p><kbd>REMOTE</kbd> 插座可经选购件 CT-17 CI-V 电平转换器，连接到带 RS-232C 端口个人计算机。CI-V（Icom Communication Interface-V）可控制频率、工作模式、存储信道等。最多可连接 4 台 Icom CI-V 收发信机或接收机。详情请参阅 CT-17 使用说明书与 CI-V 参考手册。</p>
@@ -1353,7 +1396,7 @@ IC-707 有两个 VFO：VFO A 和 VFO B。每个 VFO 都具有各自的频率和�
 <h3 id="sd07be494">3.6 短波业余波段与传播特性（原书第 16 页）</h3>
 <p><strong>短波业余波段与传播特性</strong></p>
 <p>分配频率范围因国家而异，详情请参阅本国的无线电法规手册。</p>
-<table>
+<div class="tw"><table>
 <thead>
 <tr>
 <th>波段</th>
@@ -1418,7 +1461,7 @@ IC-707 有两个 VFO：VFO A 和 VFO B。每个 VFO 都具有各自的频率和�
 <td>28.0 – 29.7 MHz</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>各波段说明：</p>
 <ul>
 <li><strong>1.8 MHz（160 米波段）</strong>：主要是夜间波段。白天的通信距离约限于 100 km。冬季最适合远距离（DX）通信。</li>
@@ -1592,7 +1635,7 @@ IC-707 有两个 VFO：VFO A 和 VFO B。每个 VFO 都具有各自的频率和�
 <p><strong>选购的 CW 窄带滤波器</strong></p>
 <p>在信号拥挤的频段条件下，使用选购的 FL-52A 或 FL-53A CW 窄带滤波器可获得更好的 CW 接收效果。安装方法参见第 35 页。</p>
 <p>CW 窄带滤波器规格：</p>
-<table>
+<div class="tw"><table>
 <thead>
 <tr>
 <th>型号</th>
@@ -1612,7 +1655,7 @@ IC-707 有两个 VFO：VFO A 和 VFO B。每个 VFO 都具有各自的频率和�
 <td>250 Hz／−6 dB</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h3 id="sf3b158d8">无线电传（RTTY）模式操作（原书第 21 页）</h3>
 <p><strong>图示说明（后面板）</strong></p>
 <ul>
@@ -1822,7 +1865,7 @@ IC-707 有两个 VFO：VFO A 和 VFO B。每个 VFO 都具有各自的频率和�
 <p>IC-707 的 32 个存储信道用于编程扫描以及存放常用的频率。</p>
 <p>所有存储信道均可调谐。各存储信道内的频率与工作模式可以暂时更改；如有需要，更改后的频率与模式可以存入该存储信道。</p>
 <p>存储信道 26～30、P1 和 P2 具有右侧所列的特殊功能。</p>
-<table>
+<div class="tw"><table>
 <thead>
 <tr>
 <th>存储信道</th>
@@ -1843,7 +1886,7 @@ IC-707 有两个 VFO：VFO A 和 VFO B。每个 VFO 都具有各自的频率和�
 <td>用于编程扫描的扫描边界信道。每个信道存放一个频率和一种模式。（第 29 页）</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h3 id="sa217fc38">VFO 与存储模式的选择（原书第 25 页）</h3>
 <p>按 <kbd>FUNC</kbd> 键，再按 <kbd>V/M</kbd> 键，即可选择存储模式或 VFO 模式。</p>
 <p>VFO 模式与存储模式的说明参见第 14 页“模式类型”。</p>
@@ -1996,7 +2039,7 @@ IC-707 有两个 VFO：VFO A 和 VFO B。每个 VFO 都具有各自的频率和�
 <h3 id="scb4cb6a5">操作前准备</h3>
 <p><strong>存储信道编程</strong></p>
 <p>操作前须先对存储信道进行编程。存储信道编程方法参见第 25、26 页。</p>
-<table>
+<div class="tw"><table>
 <thead>
 <tr>
 <th>扫描类型</th>
@@ -2013,12 +2056,12 @@ IC-707 有两个 VFO：VFO A 和 VFO B。每个 VFO 都具有各自的频率和�
 <td>把所需频率编程到存储信道 1 ～ 30 中</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><strong>扫描恢复设置</strong></p>
 <p>收到信号、静噪打开时，扫描暂停 10 秒。按照设置模式（SET）中的设定，收到信号时扫描会被取消。参见第 31 页「扫描恢复」。</p>
 <p><strong>静噪状态选择</strong></p>
 <p>扫描动作随 <kbd>SQL</kbd> 控制旋钮的设定而变化。</p>
-<table>
+<div class="tw"><table>
 <thead>
 <tr>
 <th>扫描开始时的状态</th>
@@ -2038,7 +2081,7 @@ IC-707 有两个 VFO：VFO A 和 VFO B。每个 VFO 都具有各自的频率和�
 <td>— 收到信号、静噪打开时，扫描暂停 10 秒。<br>— 若扫描暂停期间信号消失，2 秒后扫描恢复。</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h3 id="sef53a472">扫描操作</h3>
 <p>1) 按上述各框中的说明完成操作前准备。</p>
 <p>2) 选择 VFO 模式或存储模式。
@@ -2077,7 +2120,7 @@ IC-707 有两个 VFO：VFO A 和 VFO B。每个 VFO 都具有各自的频率和�
 <li>第 1 项「可选工作模式」用 <kbd>MODE</kbd> 键选择 ON 或 OFF；其余各项用主调谐旋钮在 OFF 与 ON 之间（或各可选值之间）切换。</li>
 </ul>
 <p>各设置项及其初始设定如下（每一项左侧为项目名称，中间为显示内容，右侧为说明）：</p>
-<table>
+<div class="tw"><table>
 <thead>
 <tr>
 <th>序号</th>
@@ -2136,7 +2179,7 @@ IC-707 有两个 VFO：VFO A 和 VFO B。每个 VFO 都具有各自的频率和�
 <td>— ON：用于与 IC-735 进行收发联动。<br>— OFF：用于与其他收发信机进行收发联动。</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>图中标注：第 1 项右侧为 <kbd>MODE</kbd> 键；第 2 ～ 8 项右侧均为主调谐旋钮，旋钮左端标 OFF、右端标 ON（第 4 项左端标 AH-3、右端标 AT-160）；左侧竖排流程线上标注 <kbd>TS</kbd> 键，表示按 <kbd>TS</kbd> 键自上而下切换项目，并从第 8 项返回第 1 项。</p>
 <p>（原书第 31 页）</p>
 <h3 id="sea304875">可选工作模式</h3>
@@ -2385,7 +2428,7 @@ IC-707 有两个 VFO：VFO A 和 VFO B。每个 VFO 都具有各自的频率和�
 <h3 id="sc248bd1d">故障排除表（原书第 37 页）</h3>
 <p>下表用于帮助您排除并非设备故障引起的问题。若仍无法解决问题，请与就近的 Icom 经销商或维修中心联系。</p>
 <p>表中「可能原因」与「处理方法」以 ①②③ 编号一一对应。</p>
-<table>
+<div class="tw"><table>
 <thead>
 <tr>
 <th>现象</th>
@@ -2438,9 +2481,9 @@ IC-707 有两个 VFO：VFO A 和 VFO B。每个 VFO 都具有各自的频率和�
 <td>第 18 页</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h3 id="sf15f6df5">故障排除表（续）（原书第 38 页）</h3>
-<table>
+<div class="tw"><table>
 <thead>
 <tr>
 <th>现象</th>
@@ -2487,7 +2530,7 @@ IC-707 有两个 VFO：VFO A 和 VFO B。每个 VFO 都具有各自的频率和�
 <td>第 19 页</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h3 id="sa2a041db">CPU 备份电池（原书第 38 页）</h3>
 <p>IC-707 内装一枚锂电池，用于保存存储信道信息等。电池耗尽后，收发信机仍可正常收发，但存储信道等内容会被清除。电池的正常寿命在 5 年以上。</p>
 <blockquote>
@@ -2502,7 +2545,7 @@ IC-707 有两个 VFO：VFO A 和 VFO B。每个 VFO 都具有各自的频率和�
 <h3 id="sec28fb94">主单元与 VR 板（原书第 39 页）</h3>
 <p>图为拆下顶盖后的主单元俯视图，前面板侧位于图右侧。图中标注的调整点与测量点如下。</p>
 <p><strong>图上方引出的标注（自主单元左侧至右侧）</strong></p>
-<table>
+<div class="tw"><table>
 <thead>
 <tr>
 <th>标注</th>
@@ -2547,9 +2590,9 @@ IC-707 有两个 VFO：VFO A 和 VFO B。每个 VFO 都具有各自的频率和�
 <td>前面板背后的 VR 板上</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><strong>图下方引出的标注（自左至右）</strong></p>
-<table>
+<div class="tw"><table>
 <thead>
 <tr>
 <th>标注</th>
@@ -2594,7 +2637,7 @@ IC-707 有两个 VFO：VFO A 和 VFO B。每个 VFO 都具有各自的频率和�
 <td>主单元右下端</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><strong>测量时的设定</strong></p>
 <ul>
 <li><kbd>MIC</kbd> 旋钮：置于中央</li>
@@ -2603,7 +2646,7 @@ IC-707 有两个 VFO：VFO A 和 VFO B。每个 VFO 都具有各自的频率和�
 </ul>
 <h3 id="sab628c8b">功放、滤波器和锁相环单元（原书第 40 页）</h3>
 <p>图为拆下顶盖后的机箱俯视图。图中以括号标出三个单元的位置：<strong>滤波器单元（FILTER unit）</strong> 位于左上部，<strong>功放单元（PA unit）</strong> 位于左下部，<strong>锁相环单元（PLL unit）</strong> 位于右下部。</p>
-<table>
+<div class="tw"><table>
 <thead>
 <tr>
 <th>标注</th>
@@ -2644,13 +2687,13 @@ IC-707 有两个 VFO：VFO A 和 VFO B。每个 VFO 都具有各自的频率和�
 <td>R25 末级晶体管静态电流测量点</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <blockquote>
 <p>位置说明：R21、W11 位于功放单元左侧的驱动级；R24、R25 位于功放单元中部的末级；F1 位于功放单元上部；L4、C16 与 CR-338 安装位位于锁相环单元上部，DDS 电路位于锁相环单元右端。</p>
 </blockquote>
 <h2 id="s050985d0">11 技术规格</h2>
 <h3 id="s74123701">一般规格（原书第 41 页）</h3>
-<table>
+<div class="tw"><table>
 <thead>
 <tr>
 <th>项目</th>
@@ -2699,10 +2742,10 @@ IC-707 有两个 VFO：VFO A 和 VFO B。每个 VFO 都具有各自的频率和�
 <td>4.1 kg；9.0 lb</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>*允许的频率范围因国家和电台类别而异。</p>
 <h3 id="s791a5265">发射机（原书第 41 页）</h3>
-<table>
+<div class="tw"><table>
 <thead>
 <tr>
 <th>项目</th>
@@ -2735,9 +2778,9 @@ IC-707 有两个 VFO：VFO A 和 VFO B。每个 VFO 都具有各自的频率和�
 <td>600 Ω</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h3 id="s8aa151c1">接收机（原书第 41 页）</h3>
-<table>
+<div class="tw"><table>
 <thead>
 <tr>
 <th>项目</th>
@@ -2770,11 +2813,11 @@ IC-707 有两个 VFO：VFO A 和 VFO B。每个 VFO 都具有各自的频率和�
 <td>±1.2 kHz</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>以上规格如有变更，恕不另行通知，亦不承担任何义务。</p>
 <h2 id="sa7ac6e2e">12 选购件</h2>
 <h3 id="s2066f916">选购件（原书第 42 页）</h3>
-<table>
+<div class="tw"><table>
 <thead>
 <tr>
 <th>型号</th>
@@ -2824,9 +2867,9 @@ IC-707 有两个 VFO：VFO A 和 VFO B。每个 VFO 都具有各自的频率和�
 <td>自动为所选业余波段选择天线。也可手动选择。<br>最大输入功率：1000 W PEP</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h3 id="s5dc3457e">选购件（续）（原书第 43 页）</h3>
-<table>
+<div class="tw"><table>
 <thead>
 <tr>
 <th>型号</th>
@@ -2881,9 +2924,9 @@ IC-707 有两个 VFO：VFO A 和 VFO B。每个 VFO 都具有各自的频率和�
 <td>高品质话筒，配重型底座。含 <kbd>UP</kbd>/<kbd>DOWN</kbd> 和低频切除开关。驻极体电容式。</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h3 id="sc88b522c">选购件（续）（原书第 44 页）</h3>
-<table>
+<div class="tw"><table>
 <thead>
 <tr>
 <th>型号</th>
@@ -2943,10 +2986,10 @@ IC-707 有两个 VFO：VFO A 和 VFO B。每个 VFO 都具有各自的频率和�
 <td>与 IC-707 随附的电缆同型。</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h2 id="s2e307a62">附录</h2>
 <h3 id="sd2385d9e">A　术语与缩写对照</h3>
-<table>
+<div class="tw"><table>
 <thead>
 <tr>
 <th>英文</th>
@@ -3166,9 +3209,9 @@ IC-707 有两个 VFO：VFO A 和 VFO B。每个 VFO 都具有各自的频率和�
 <td>RTTY 用</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h3 id="sf0d2a53f">B　常用操作速查</h3>
-<table>
+<div class="tw"><table>
 <thead>
 <tr>
 <th>操作</th>
@@ -3241,7 +3284,7 @@ IC-707 有两个 VFO：VFO A 和 VFO B。每个 VFO 都具有各自的频率和�
 <td>按 <kbd>MODE</kbd>（LSB／USB／CW／CW-N／AM／FM／FM-T／RTTY）</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h3 id="sc7cf19b7">C　译本说明</h3>
 <ul>
 <li>本译本依据 Icom Inc. 出版的英文版《INSTRUCTION MANUAL HF TRANSCEIVER IC-707》（共 48 页，含封面与前言）翻译，章节编号、页码与原书一致。</li>
@@ -3284,6 +3327,14 @@ q.addEventListener('input',()=>{
   });
 });
 addEventListener('keydown',e=>{if(e.key==='/'&&document.activeElement!==q){e.preventDefault();q.focus();}});
+const nav=document.getElementById('nav'),scrim=document.getElementById('scrim'),menu=document.getElementById('menu');
+function setNav(o){nav.classList.toggle('open',o);scrim.classList.toggle('open',o);menu.setAttribute('aria-expanded',o);document.body.classList.toggle('lock',o);}
+menu.addEventListener('click',()=>setNav(!nav.classList.contains('open')));
+scrim.addEventListener('click',()=>setNav(false));
+document.getElementById('navclose').addEventListener('click',()=>setNav(false));
+links.forEach(a=>a.addEventListener('click',()=>{if(matchMedia('(max-width:1024px)').matches)setNav(false);}));
+addEventListener('keydown',e=>{if(e.key==='Escape')setNav(false);});
+addEventListener('resize',()=>{if(!matchMedia('(max-width:1024px)').matches)setNav(false);});
 document.querySelector('.totop').onclick=()=>scrollTo({top:0,behavior:'smooth'});
 </script>
 </body>
