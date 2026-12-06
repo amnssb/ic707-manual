@@ -1,8 +1,10 @@
-# IC-707 中文使用说明书
+# IC-707 中文手册（使用说明书 + 维修手册）
 
-Icom IC-707 短波收发信机英文说明书的完整中文译本。
+Icom IC-707 短波收发信机英文手册的完整中文译本。
 
-- 在线阅读：https://amnssb.github.io/ic707-manual/
-- PDF 下载：https://amnssb.github.io/ic707-manual/ic707-manual.pdf
+- 使用说明书：https://amnssb.github.io/ic707-manual/
+- 使用说明书 PDF：https://amnssb.github.io/ic707-manual/ic707-manual.pdf
+- 维修手册：https://amnssb.github.io/ic707-manual/service/
+- 维修手册 PDF（中文译本）：https://amnssb.github.io/ic707-manual/service/ic707-service.pdf
 
-内容：面板说明、安装连接、操作、存储信道、扫描、SET 模式、维护调整、选件安装、故障排除、内部视图、技术规格、选购件，附术语表与操作速查。
+内容：面板与操作、安装连接、存储与扫描、SET 模式、维护调整；维修手册含规格、拆卸、电路说明、调整步骤、零件表、调整点图与框图。
